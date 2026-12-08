@@ -132,7 +132,7 @@ class ApartmentEvent(BaseModel):
     @staticmethod
     def from_json_file(file_path: str) -> List['ApartmentEvent']:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path, 'r', encoding='utf-8') as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of apartment events"
         return [ApartmentEvent(**event) for event in data]
